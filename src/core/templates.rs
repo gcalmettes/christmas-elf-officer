@@ -221,6 +221,15 @@ pub fn invalid_year_day_message(year: i32, day: Option<u8>) -> Option<String> {
         ));
     };
 
+    // AOC became a 12 days challenge event starting from 2025
+    if year >= 2025 && day > Some(12) {
+        let d = day.unwrap();
+        return Some(format!(
+            "I know you miss the old times, but starting from 2025, AOC event became a 12-days challenge only 🎄, \
+            and *{d}* is therefore not a valid request for year *{year}*..."
+        ));
+    };
+
     let (current_year, current_day) = current_aoc_year_day();
 
     // in the future
